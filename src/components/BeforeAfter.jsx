@@ -22,14 +22,14 @@ export default function BeforeAfter() {
   return (
     <section className="section ba-section" id="transformation">
       <div className="wrap">
-        <p className="eyebrow reveal">02 · Before / After</p>
+        <p className="eyebrow reveal">Our workmanship</p>
         <h2 className="section-title reveal">
           From fit-up <em>to finished</em>
         </h2>
         <p className="section-lede reveal">
-          Drag the handle. On the left, our engineers welding and fitting
-          pipework on site. On the right, the finished stainless steel
-          installation, ready for operation.
+          From engineers welding and fitting pipework on site to the
+          finished stainless steel installation, every stage is completed
+          with care and precision.
         </p>
 
         <div
@@ -43,7 +43,7 @@ export default function BeforeAfter() {
           onPointerMove={(e) => dragging.current && update(e.clientX)}
           onPointerUp={() => (dragging.current = false)}
           role="slider"
-          aria-label="Before and after comparison slider"
+          aria-label="Pipework during fit-up and after installation"
           aria-valuenow={Math.round(pos)}
           aria-valuemin="0"
           aria-valuemax="100"
@@ -61,7 +61,7 @@ export default function BeforeAfter() {
               alt="Finished stainless steel pipework installation by Akinsub"
               draggable="false"
             />
-            <span className="ba-tag ba-tag-after">After — installed</span>
+            <span className="ba-tag ba-tag-after">Installed and ready</span>
           </div>
 
           {/* BEFORE (clipped layer) */}
@@ -75,7 +75,7 @@ export default function BeforeAfter() {
               alt="Akinsub engineers welding pipework on site"
               draggable="false"
             />
-            <span className="ba-tag ba-tag-before">Before — fit-up &amp; welding</span>
+            <span className="ba-tag ba-tag-before">Fit-up &amp; welding</span>
           </div>
 
           <div className="ba-handle" style={{ left: `${pos}%` }}>

@@ -39,13 +39,14 @@ export default function LiquidDistortion() {
   return (
     <section className="section liquid-section" id="showcase">
       <div className="wrap">
-        <p className="eyebrow reveal">03 · Liquid Distortion</p>
+        <p className="eyebrow reveal">On site</p>
         <h2 className="section-title reveal">
-          Steel, <em>made fluid</em>
+          Built for <em>demanding environments</em>
         </h2>
         <p className="section-lede reveal">
-          Hover the photograph. Our pipework is rigid, precise and
-          pressure-tested. This image, for a moment, is not.
+          Our engineers work with discipline and attention to detail,
+          delivering pipework and installations that are precise,
+          dependable and ready for operation.
         </p>
 
         <div
@@ -103,7 +104,6 @@ export default function LiquidDistortion() {
               </text>
             </g>
           </svg>
-          <span className="liquid-hint">Hover to melt</span>
         </div>
       </div>
     </section>

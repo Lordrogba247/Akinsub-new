@@ -14,13 +14,14 @@ export default function ImageAccordion() {
   return (
     <section className="section" id="services">
       <div className="wrap">
-        <p className="eyebrow reveal">07 · Image Accordion</p>
+        <p className="eyebrow reveal">Our services</p>
         <h2 className="section-title reveal">
           Expertise that keeps <em>industry moving</em>
         </h2>
         <p className="section-lede reveal">
-          Six core services. Hover, tap or tab through the panels, then
-          explore each service in full.
+          Six core services supporting industrial and commercial
+          operations, from pipe fitting and fabrication to HVAC, duct
+          work and fire protection.
         </p>
 
         <div className="accordion reveal" onMouseLeave={() => setActive(0)}>

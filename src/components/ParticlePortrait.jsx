@@ -257,11 +257,11 @@ export default function ParticlePortrait() {
     <section className="section particle-section" id="about">
       <div className="wrap particle-grid">
         <div className="particle-frame reveal">
-          <canvas ref={canvasRef} aria-label="Particle rendering of Akinsub engineers welding pipework, sampled from a site photograph. Move your cursor through it." />
-          <span className="particle-caption">On site, rendered in particles</span>
+          <canvas ref={canvasRef} aria-label="Akinsub engineers welding pipework on site" />
+          <span className="particle-caption">Akinsub engineers at work</span>
         </div>
         <div>
-          <p className="eyebrow eyebrow-light reveal">06 · Particle Portrait</p>
+          <p className="eyebrow eyebrow-light reveal">About us</p>
           <h2 className="section-title light reveal">
             People. Precision. <em>Practical engineering.</em>
           </h2>
@@ -273,9 +273,9 @@ export default function ParticlePortrait() {
             We are a team of experienced and dedicated professionals
             committed to delivering practical, high-quality results
             across a wide range of industrial and commercial projects.
-            This is our crew at work, sampled from a real site photograph
-            into more than twelve thousand particles. Disturb them with
-            your cursor and watch the team pull itself back together.
+            From fabrication and installation to maintenance and technical
+            support, we bring disciplined workmanship and close
+            collaboration to every assignment.
           </p>
           <ul className="tick-list reveal">
             <li>Efficiency that respects your time and budget</li>

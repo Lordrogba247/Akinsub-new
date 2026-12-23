@@ -88,16 +88,16 @@ export default function AsciiAnimation() {
   return (
     <section className="section ascii-section" id="ascii">
       <div className="wrap">
-        <p className="eyebrow eyebrow-light reveal">08 · ASCII Animation</p>
+        <p className="eyebrow eyebrow-light reveal">Why Akinsub</p>
         <h2 className="section-title light reveal">
-          The letter A, <em>in plain text</em>
+          Precision in <em>every detail</em>
         </h2>
         <p className="section-lede light reveal">
-          Four thousand characters, three sine waves, one A for Akinsub.
-          No pipework was harmed in this section.
+          Practical engineering, disciplined execution and quality
+          workmanship guide every project we deliver.
         </p>
         <div className="ascii-frame reveal">
-          <canvas ref={canvasRef} aria-label="Animated ASCII art of the letter A over waves" />
+          <canvas ref={canvasRef} aria-label="Decorative Akinsub letter A artwork" />
         </div>
       </div>
     </section>

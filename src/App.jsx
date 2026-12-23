@@ -204,14 +204,13 @@ function ContactCta() {
   return (
     <section className="section contact-section" id="contact">
       <div className="wrap contact-inner">
-        <p className="eyebrow reveal">04 · Venom Button</p>
+        <p className="eyebrow reveal">Start a project</p>
         <h2 className="section-title reveal">
           Have a project <em>in mind?</em>
         </h2>
         <p className="section-lede reveal">
-          Tell us what you need, we’ll discuss the right approach for your
-          project. The button below is alive, hover it and the goo reaches
-          for you.
+          Tell us what you need, and our team will discuss the right
+          approach, scope and next steps for your project.
         </p>
         <div className="reveal">
           <VenomButton href="/get-in-touch">Get in touch</VenomButton>
