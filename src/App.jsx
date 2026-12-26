@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import useReveal from './hooks/useReveal.js'
 import { Link } from './nav.js'
 import {
@@ -70,15 +71,56 @@ const META = {
   ],
 }
 
+/** Lock page scroll while an overlay is open; restore prior values on close/unmount. */
+function useScrollLock(locked) {
+  useEffect(() => {
+    if (!locked) return undefined
+    const html = document.documentElement
+    const body = document.body
+    const prev = {
+      htmlOverflow: html.style.overflow,
+      bodyOverflow: body.style.overflow,
+      htmlOverscroll: html.style.overscrollBehavior,
+      bodyOverscroll: body.style.overscrollBehavior,
+      bodyPaddingRight: body.style.paddingRight,
+    }
+    const scrollbar = window.innerWidth - html.clientWidth
+    html.style.overflow = 'hidden'
+    body.style.overflow = 'hidden'
+    html.style.overscrollBehavior = 'none'
+    body.style.overscrollBehavior = 'none'
+    if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`
+    return () => {
+      html.style.overflow = prev.htmlOverflow
+      body.style.overflow = prev.bodyOverflow
+      html.style.overscrollBehavior = prev.htmlOverscroll
+      body.style.overscrollBehavior = prev.bodyOverscroll
+      body.style.paddingRight = prev.bodyPaddingRight
+    }
+  }, [locked])
+}
+
 function Nav({ route }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  useScrollLock(open)
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    const onResize = () => window.innerWidth > 720 && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [open])
   const solid = scrolled || route !== '/'
   return (
     <nav className={`nav${solid ? ' scrolled' : ''}`}>
@@ -306,11 +348,13 @@ function ServicesPage() {
 
 function ProjectsPage() {
   const [selected, setSelected] = useState(null)
+  useScrollLock(Boolean(selected))
   useEffect(() => {
+    if (!selected) return undefined
     const onKey = (e) => e.key === 'Escape' && setSelected(null)
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [selected])
   return (
     <>
       <PageHero
@@ -332,12 +376,29 @@ function ProjectsPage() {
           ))}
         </div>
       </section>
-      {selected && (
-        <div className="lightbox" role="dialog" aria-label={`${selected.title} photograph`} onClick={() => setSelected(null)}>
-          <img src={selected.img} alt={selected.alt} />
-          <span>{selected.title} — click anywhere to close</span>
-        </div>
-      )}
+      {selected &&
+        createPortal(
+          <div
+            className="lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${selected.title} photograph`}
+            onClick={(e) => e.target === e.currentTarget && setSelected(null)}
+          >
+            <button
+              type="button"
+              className="lightbox-close"
+              aria-label="Close photograph"
+              autoFocus
+              onClick={() => setSelected(null)}
+            >
+              ×
+            </button>
+            <img src={selected.img} alt={selected.alt} />
+            <span>{selected.title} — click outside to close</span>
+          </div>,
+          document.body,
+        )}
       <ContactCta />
     </>
   )
