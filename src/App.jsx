@@ -395,7 +395,6 @@ function ProjectsPage() {
               ×
             </button>
             <img src={selected.img} alt={selected.alt} />
-            <span>{selected.title} — click outside to close</span>
           </div>,
           document.body,
         )}
