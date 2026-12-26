@@ -1438,3 +1438,14 @@ body {
   .nav-logo img { height: 38px; }
   .ba { height: 420px; }
 }
+
+/* legal pages (Terms of Use / Privacy Policy) */
+.legal-wrap { max-width: 860px; }
+.legal-date { color: var(--muted); margin-bottom: 44px; }
+.legal-block { margin-bottom: 44px; }
+.legal-block h2 { font-size: clamp(24px, 3vw, 32px); color: var(--navy); line-height: 1.15; margin-bottom: 16px; }
+.legal-block h3 { font-size: 19px; color: var(--navy); margin: 24px 0 10px; }
+.legal-block p { color: var(--muted); margin-bottom: 16px; max-width: 760px; }
+.legal-block ul { margin: 0 0 18px; padding-left: 22px; display: grid; gap: 8px; color: var(--muted); max-width: 760px; }
+.legal-block a { color: var(--gold-2); font-weight: 700; }
+.footer-legal { display: flex; gap: 22px; flex-wrap: wrap; }

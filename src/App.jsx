@@ -23,6 +23,7 @@ import AsciiAnimation from './components/AsciiAnimation.jsx'
 import DitherExplosion from './components/DitherExplosion.jsx'
 import VenomButton from './components/VenomButton.jsx'
 import Stats from './components/Stats.jsx'
+import { PrivacyPage, TermsPage } from './components/LegalPages.jsx'
 
 const YEAR = new Date().getFullYear()
 
@@ -54,6 +55,14 @@ const META = {
   '/downloads': [
     'Downloads — Akinsub Nigeria Limited',
     'Akinsub Nigeria Limited company documentation: work manual, health and safety, quality assurance and company policy.',
+  ],
+  '/terms': [
+    'Terms of use — Akinsub Nigeria Limited',
+    'Terms of use for the Akinsub Nigeria Limited website: guidance for using the website, its content and our services.',
+  ],
+  '/privacy': [
+    'Privacy policy — Akinsub Nigeria Limited',
+    'Privacy policy for Akinsub Nigeria Limited: how enquiry and personal information is collected, used and protected.',
   ],
   '/get-in-touch': [
     'Get in touch — Akinsub Nigeria Limited',
@@ -161,14 +170,18 @@ function Approach() {
   )
 }
 
-function Downloads({ compact = false }) {
+function Downloads({ compact = false, hideHeading = false }) {
   return (
     <section className="section downloads-section" id="downloads">
       <div className="wrap">
-        <p className="eyebrow reveal">Our standards, documented</p>
-        <h2 className="section-title reveal">
-          The standards <em>behind our work</em>
-        </h2>
+        {!hideHeading && (
+          <>
+            <p className="eyebrow reveal">Our standards, documented</p>
+            <h2 className="section-title reveal">
+              The standards <em>behind our work</em>
+            </h2>
+          </>
+        )}
         <p className="section-lede reveal">
           Explore our work manual, health and safety, quality assurance
           and company policy documentation.
@@ -402,7 +415,7 @@ function DownloadsPage() {
         title={<>The standards <em>behind our work</em></>}
         lede="Access our work manual, safety, quality assurance and company policy documentation."
       />
-      <Downloads />
+      <Downloads hideHeading />
       <ContactCta />
     </>
   )
@@ -495,7 +508,10 @@ function ContactPage() {
             </label>
             <label className="consent">
               <input type="checkbox" required />
-              <span>I agree to be contacted about my enquiry.</span>
+              <span>
+                I agree to be contacted about my enquiry and have read the{' '}
+                <Link to="/privacy">Privacy Policy</Link>.
+              </span>
             </label>
             <button type="submit" className="btn btn-gold form-submit">Send message</button>
             {sent && (
@@ -572,6 +588,10 @@ function Footer() {
       </div>
       <div className="wrap footer-base">
         <span>© {YEAR} Akinsub Nigeria Ltd. All rights reserved.</span>
+        <span className="footer-legal">
+          <Link to="/terms">Terms of use</Link>
+          <Link to="/privacy">Privacy policy</Link>
+        </span>
         <span>Pipe fitting · Fabrication · Installation</span>
       </div>
     </footer>
@@ -585,6 +605,8 @@ const ROUTES = {
   '/about': AboutPage,
   '/downloads': DownloadsPage,
   '/get-in-touch': ContactPage,
+  '/terms': TermsPage,
+  '/privacy': PrivacyPage,
 }
 
 export default function App() {
